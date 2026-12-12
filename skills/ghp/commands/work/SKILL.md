@@ -19,12 +19,12 @@ allowed-tools:
    gh pm list --status todo
    ```
 
-   Also check Review for items that may need attention, using the repo's key for that column (`review` or `in_review`, see "Board columns and fields" in the main ghp skill):
+   Also check Review for items that may need attention, using the repo's key for that column (`review` or `in_review`, see "Board columns and fields" in `${CLAUDE_PLUGIN_ROOT}/references/setup.md`):
    ```bash
    gh pm list --status review
    ```
 
-2. **Check blocking status.** For each In Progress and Todo issue, run `gh issue-ext blocking list <number>` to find which are unblocked. If an issue's only blocker is finished but not merged, see "Stacked dependencies" in the main ghp skill. Don't build on the blocker's branch.
+2. **Check blocking status.** For each In Progress and Todo issue, run `gh issue-ext blocking list <number>` to find which are unblocked. If an issue's only blocker is finished but not merged, see `${CLAUDE_PLUGIN_ROOT}/references/stacked.md`. Don't build on the blocker's branch.
 
 3. **Present to the user** sorted by status and priority (In Progress first, then Todo; milestone work before standalone):
 
@@ -64,7 +64,7 @@ allowed-tools:
 
 8. **Update status** if starting a Todo item: `gh pm move <number> --status in_progress`.
 
-9. **Create task list.** Check if the issue has sub-issues with `gh issue-ext sub list <number>`. If it does, create a `TaskList` with sub-issues as the first tasks and the parent issue as the final task:
+9. **Create task list (only if your harness has a TaskCreate tool).** Check if the issue has sub-issues with `gh issue-ext sub list <number>`. If it does, create tasks with sub-issues first and the parent issue last. Without that tool, skip this step:
    ```
    TaskCreate: "#43 — Implement fitness function"
    TaskCreate: "#44 — Update forward pass"
