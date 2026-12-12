@@ -28,7 +28,7 @@ allowed-tools:
    - Issue branch `m7/42-...` → PR targets the milestone branch `m7-{name}`
    - Standalone branch → PR targets main
 
-5. **Set issue status to Review** in the Project: `gh pm move <issue> --status review`, with the repo's key for that column ("Board columns and fields" in the main ghp skill). Review means "work complete, PR open".
+5. **Set issue status to Review** in the Project: `gh pm move <issue> --status review`, with the repo's key for that column ("Board columns and fields" in `${CLAUDE_PLUGIN_ROOT}/references/setup.md`). Review means "work complete, PR open".
 
 6. **Create the PR.** The PR body must include `closes #<issue>` and `closes #<sub-issue>` for every completed sub-issue:
 

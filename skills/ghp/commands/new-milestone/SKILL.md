@@ -45,7 +45,7 @@ Plans the work with the user, writes a YAML plan file, and runs `create-mileston
 
 6. **Record decisions.** For each issue whose planning settled questions with the user, post a plan record on it ("Plan record" in the main ghp skill).
 
-7. **Create TaskList** from the script output. Sub-issues first, parent issues last:
+7. **Create tasks (only if your harness has a TaskCreate tool)** from the script output. Sub-issues first, parent issues last. Without that tool, skip this step:
    ```
    TaskCreate: "#{child} — {child title}"
    TaskCreate: "#{parent} — {parent title} (parent — wrap up when sub-issues done)"

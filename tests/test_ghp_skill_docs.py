@@ -13,11 +13,11 @@ sys.path.insert(0, str(GHP / "scripts"))
 
 import ghp_common  # noqa: E402
 
-SKILL_FILES = sorted(GHP.rglob("SKILL.md"))
+SKILL_FILES = sorted([*GHP.rglob("SKILL.md"), *(GHP / "references").glob("*.md")])
 
 
 def test_label_table_matches_the_label_roles():
-    text = (GHP / "SKILL.md").read_text()
+    text = (GHP / "references" / "setup.md").read_text()
     for role in ghp_common.LABEL_ROLES:
         row = next((line for line in text.splitlines() if line.startswith(f"| `{role.name}`")), None)
         assert row is not None, f"no Labels row for {role.name}"

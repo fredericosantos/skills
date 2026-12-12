@@ -52,7 +52,7 @@ Loads all context needed to work on an issue and starts immediately. Designed fo
    ```
    If there is no plan record, say so in the brief rather than inventing a plan.
 
-7. **Create TaskList.** If the issue has sub-issues, create tasks from them (sub-issues first, parent last). If no sub-issues, create a single task for the issue.
+7. **Create tasks (only if your harness has a TaskCreate tool; otherwise skip).** If the issue has sub-issues, create tasks from them (sub-issues first, parent last). If no sub-issues, create a single task for the issue.
 
 8. **Start working** in the worktree, from the issue body and the plan record.
 

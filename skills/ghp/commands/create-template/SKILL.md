@@ -43,7 +43,7 @@ Creates a new GitHub Project with the standard ghp configuration and marks it as
    ```bash
    uv run ${CLAUDE_PLUGIN_ROOT}/scripts/repo-setup.py --apply
    ```
-   It creates only the roles the repo has no label for, so an existing `docs` fills `documentation` ("Labels" in the main ghp skill). It never recolors or redescribes an existing label.
+   It creates only the roles the repo has no label for, so an existing `docs` fills `documentation` ("Labels" in `${CLAUDE_PLUGIN_ROOT}/references/setup.md`). It never recolors or redescribes an existing label.
 
 7. **Notify the user** with:
    - Project number and URL

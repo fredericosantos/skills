@@ -45,12 +45,12 @@ If not a git repo or no remote, stop and notify the user. This workflow requires
    ```bash
    uv run ${CLAUDE_PLUGIN_ROOT}/scripts/repo-setup.py --apply
    ```
-   It creates only the labels with no match, the Priority field (Critical, High, Medium, Low), and the missing Status columns, keeping the existing options' ids so items keep their values ("Board columns and fields" in the main ghp skill). If the user would rather add a column by hand, it's in the board's Status field settings in the browser. Afterwards, run the `gh pm init` refresh the script prints, and show the user the `.gh-pm.yml` diff.
-4. **Repo settings check** (only if no `.ghp.yml` exists). Ask the user for `worktree_setup`, `sync_check` and `merge_method` ("Repo settings" in the main ghp skill). Offer only commands that the repo's own docs (CLAUDE.md, README) give for setup and tests, and never guess one. Write the answers to `.ghp.yml` for the user to commit.
+   It creates only the labels with no match, the Priority field (Critical, High, Medium, Low), and the missing Status columns, keeping the existing options' ids so items keep their values ("Board columns and fields" in `${CLAUDE_PLUGIN_ROOT}/references/setup.md`). If the user would rather add a column by hand, it's in the board's Status field settings in the browser. Afterwards, run the `gh pm init` refresh the script prints, and show the user the `.gh-pm.yml` diff.
+4. **Repo settings check** (only if no `.ghp.yml` exists). Ask the user for `worktree_setup`, `sync_check` and `merge_method` ("Repo settings" in `${CLAUDE_PLUGIN_ROOT}/references/setup.md`). Offer only commands that the repo's own docs (CLAUDE.md, README) give for setup and tests, and never guess one. Write the answers to `.ghp.yml` for the user to commit.
 5. Ask the user via `AskUserQuestion`:
 
 | Option | Action |
 |---|---|
-| Work on something new | Big work → `/ghp:new-milestone`. A single issue → write it with the issue template from the main ghp skill, create it with `gh pm create` (the repo's label names, see "Labels"), then `/ghp:work` it |
+| Work on something new | Big work → `/ghp:new-milestone`. A single issue → write it with the issue template from the main ghp skill, create it with `gh pm create` (the repo's label names, see "Labels" in `${CLAUDE_PLUGIN_ROOT}/references/setup.md`), then `/ghp:work` it |
 | Work on existing | Run `/ghp:work` to pick an in-progress issue |
 | Organize | Run `/ghp:organize` to triage issues into the Project board |
